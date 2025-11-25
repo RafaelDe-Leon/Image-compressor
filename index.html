@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Local Image Compressor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <h1>Local Image Compressor (runs 100% in your browser)</h1>
+  </header>
+  <main>
+    <div class="card row">
+      <div>
+        <div style="margin-bottom: 14px;">
+          <label for="fileInput">Select up to 100 images</label>
+          <input id="fileInput" type="file" accept="image/*" multiple />
+          <div class="help">Nothing uploads to the internet. Processing happens locally.
+          </div>
+        </div>
+        <div class="grid" id="previewGrid" aria-live="polite"></div>
+      </div>
+      <div>
+        <div style="margin-bottom: 14px;">
+          <label>Compression quality (%): <span id="qualityLabel" class="stat">80</span></label>
+          <input id="quality" type="range" min="1" max="100" step="1" value="80" />
+          <div class="help">Higher = better quality, larger file. Typical sweet spot: 70–85.</div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom: 14px;">
+          <div>
+            <label for="maxW">Max width (px)</label>
+            <input id="maxW" type="number" inputmode="numeric" placeholder="e.g. 1920" />
+          </div>
+          <div>
+            <label for="maxH">Max height (px)</label>
+            <input id="maxH" type="number" inputmode="numeric" placeholder="e.g. 1080" />
+          </div>
+        </div>
+        <div style="margin-bottom: 14px;">
+          <label for="format">Output format</label>
+          <select id="format">
+            <option value="image/jpeg">JPEG (.jpg)</option>
+            <option value="image/webp">WebP (.webp)</option>
+            <option value="image/png">PNG (.png)</option>
+          </select>
+          <div class="help">JPEG/WebP honor quality %. PNG ignores quality but can reduce size via resize.</div>
+        </div>
+        <div class="actions" style="margin-bottom: 12px;">
+          <button id="start" class="primary" disabled>Compress Selected</button>
+          <button id="saveAll" class="accent" disabled>Save All to a Folder</button>
+        </div>
+        <div class="progress" aria-hidden="true">
+          <div class="bar" id="bar"></div>
+        </div>
+        <div id="summary" class="help" style="margin-top:8px;">
+          Select some images to begin.
+        </div>
+        <footer>
+          Tip: resizing down (set Max width/height) often saves more than quality tweaks alone.
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+
+</html>
